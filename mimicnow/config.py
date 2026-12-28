@@ -37,6 +37,9 @@ def build_parser():
     p.add_argument("--hist", type=int, default=10)
     p.add_argument("--action_prior", default='reference_pd')
     p.add_argument("--action_prior_rho", type=float, default=0.25)
+    # Matmul precision: the method's values need FP8 tensor cores (CUDA compute capability 8.9 or newer)
+    p.add_argument("--fp8", action=argparse.BooleanOptionalAction, default=True, help='FP8 matmuls in the world model and the actor graph')
+    p.add_argument("--amp_dtype", choices=['bf16', 'fp32'], default='bf16', help='Autocast dtype of the MLP matmuls')
     # World model
     p.add_argument("--wm_window", type=int, default=8)
     p.add_argument("--wm_batch", type=int, default=2048)

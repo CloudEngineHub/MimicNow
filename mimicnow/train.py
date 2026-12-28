@@ -83,7 +83,7 @@ atomic_json(os.path.join(args.log_dir, "args.json"), vars(args))
 torch.backends.cuda.matmul.allow_tf32 = True
 torch.backends.cudnn.allow_tf32 = True
 torch.manual_seed(args.seed)
-networks.AMP_DTYPE = torch.bfloat16
+networks.AMP_DTYPE = {"bf16": torch.bfloat16, "fp32": None}[args.amp_dtype]
 enable_small_matmul()
 dev = "cuda:0"
 K, H = args.goal_frames, args.imagination_steps
@@ -98,13 +98,14 @@ if not bool((motion.clip_len > H).any()):
     raise ValueError("Motion library has no valid imagination horizon")
 wm = WorldModel(hidden=tuple(args.wm_hidden), semi_implicit=args.wm_semi_implicit).to(dev)
 # FP8 world model (its training and the actor's imagination) and FP8 policy inside the actor graph only;
-# collection and evaluation stay bf16.
-fp8.compile_quantization()
-print(f"FP8 world-model layers: {fp8.convert(wm)}", flush=True)
+# collection and evaluation stay bf16. With --no-fp8 no layer is converted: every MLP matmul runs in amp_dtype.
+if args.fp8:
+    fp8.compile_quantization()
+print(f"FP8 world-model layers: {fp8.convert(wm) if args.fp8 else 0}", flush=True)
 pi = Policy(OBS_DIM, 73 * K, hist=args.hist, hidden=tuple(args.policy_hidden),
             action_prior=args.action_prior, action_prior_rho=args.action_prior_rho).to(dev)
 pi.set_symmetric(True)  # left-right symmetric by construction: one network, mirrored second pass
-print(f"FP8 policy layers (actor update): {fp8.convert(pi)}", flush=True)
+print(f"FP8 policy layers (actor update): {fp8.convert(pi) if args.fp8 else 0}", flush=True)
 critic = TwinCritic(INV_DIM + CRITIC_EXTRA + 73 * K, args.critic_smoothness).to(dev)
 for module in (wm, pi, critic):
     for norm in module.modules():
@@ -252,7 +253,7 @@ with launch_simulation(sim_cfg, args):
         body_peak = torch.zeros(len(motion.clip_start), device=dev)
         risk, _ = screen_clips(motion, mdp, pi_c, wm, K, args.hist, segment=args.certify_screen_segment,
                                runup=args.certify_screen_runup, bin_peak=bin_peak, peak_frame=peak_frame,
-                               body_peak=body_peak)
+                               body_peak=body_peak, amp_dtype=networks.AMP_DTYPE)
         fs.observe_screen(bin_peak)
         torch.cuda.empty_cache()
         score = risk + body_peak / mdp.cfg.term_height
@@ -286,7 +287,8 @@ with launch_simulation(sim_cfg, args):
         bin_peak = torch.zeros(motion.num_bins, device=dev)
         peak_frame = torch.zeros(len(motion.clip_start), dtype=torch.long, device=dev)
         risk, _ = screen_clips(motion, mdp, pi, wm, K, args.hist, segment=args.certify_screen_segment,
-                               runup=args.certify_screen_runup, bin_peak=bin_peak, peak_frame=peak_frame)
+                               runup=args.certify_screen_runup, bin_peak=bin_peak, peak_frame=peak_frame,
+                               amp_dtype=networks.AMP_DTYPE)
         fs.observe_screen(bin_peak)
         torch.cuda.empty_cache()
         exam["next_evidence"] = clock.elapsed() + args.screen_evidence_every_s
