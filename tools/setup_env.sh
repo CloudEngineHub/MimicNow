@@ -7,5 +7,7 @@ ISAACLAB_COMMIT=46d6cc3d7b115906fad12efd372fbf69f4e3d3ed
 [ -d IsaacLab ] || git clone https://github.com/isaac-sim/IsaacLab.git
 git -C IsaacLab checkout "$ISAACLAB_COMMIT"
 uv venv --python 3.12 .venv
-uv pip install --python .venv/bin/python --index-strategy unsafe-best-match \
+# The lock file lists every package of the environment, so it is installed as is (--no-deps). It cannot be resolved:
+# cmeel-boost 1.89.0, for one, declares numpy < 2.4 and the pin is numpy 2.5.1.
+uv pip install --python .venv/bin/python --no-deps --index-strategy unsafe-best-match \
   --extra-index-url https://download.pytorch.org/whl/cu130 -r requirements.lock.txt
