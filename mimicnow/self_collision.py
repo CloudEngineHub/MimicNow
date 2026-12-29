@@ -28,7 +28,7 @@ class LegClearance:
     with gap the smallest distance between a left-leg and a right-leg collision body, from the fitted leg-gap
     network (a function of the twelve leg joints)."""
 
-    def __init__(self, device, margin=0.03, weight=1.0):
+    def __init__(self, device, margin=0.03, weight=1.0, amp_dtype=torch.bfloat16):
         from .mdp import MAX_STEP_REWARD
         from .robot import G1_JOINT_NAMES
         self.leg_joints = torch.tensor([i for i, n in enumerate(G1_JOINT_NAMES) if any(k in n for k in ("hip", "knee", "ankle"))],
@@ -38,10 +38,11 @@ class LegClearance:
         self.net.load_state_dict(ck["state"])
         self.net.requires_grad_(False)
         self.margin, self.scale = float(margin), float(weight) * MAX_STEP_REWARD
+        self.amp_dtype = amp_dtype  # None: fp32
 
     def cost(self, S, f=None):
         # half precision for the matmuls: the gap is needed to a millimetre, not to 1e-7
-        with torch.autocast("cuda", dtype=torch.bfloat16, enabled=S[4].is_cuda):
+        with torch.autocast("cuda", dtype=self.amp_dtype, enabled=self.amp_dtype is not None and S[4].is_cuda):
             gap = self.net(S[4][..., self.leg_joints].float()).float()
         return self.scale * ((self.margin - gap) / self.margin).clamp(0., 3.)
 
@@ -109,7 +110,7 @@ class Admissibility:
     reference frames, so its error cancels to first order. With ``skip_leg_pairs`` the left-leg / right-leg pairs are
     left to LegClearance; pairs that no pose can separate (marked structural in the network file) are dropped."""
 
-    def __init__(self, device, motion, margin=0.03, weight=1.0, skip_leg_pairs=False, floor=0.):
+    def __init__(self, device, motion, margin=0.03, weight=1.0, skip_leg_pairs=False, floor=0., amp_dtype=torch.bfloat16):
         from .mdp import MAX_STEP_REWARD
         self.floor = float(floor)
         ck = _load_gap_net("body_gap_net.pt")
@@ -123,9 +124,10 @@ class Admissibility:
         self.net.load_state_dict(ck["state"])
         self.net.requires_grad_(False)
         self.motion, self.margin, self.scale, self.pairs = motion, float(margin), float(weight) * MAX_STEP_REWARD, len(self.keep)
+        self.amp_dtype = amp_dtype  # None: fp32
 
     def cost(self, S, f):
-        with torch.autocast("cuda", dtype=torch.bfloat16, enabled=S[4].is_cuda):
+        with torch.autocast("cuda", dtype=self.amp_dtype, enabled=self.amp_dtype is not None and S[4].is_cuda):
             g = self.net(S[4].float()).float().index_select(-1, self.keep)
             with torch.no_grad():
                 target = self.net(self.motion.q[f].float()).float().index_select(-1, self.keep).clamp(self.floor, self.margin)

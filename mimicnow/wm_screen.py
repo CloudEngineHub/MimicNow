@@ -28,7 +28,7 @@ BODY_EVERY = 4  # steps between body-error samples
 
 @torch.no_grad()
 def screen_clips(motion, mdp, pi, wm, goal_frames, hist_len, width=32768, segment=0, runup=0, bin_peak=None,
-                 peak_frame=None, body_peak=None):
+                 peak_frame=None, body_peak=None, amp_dtype=torch.bfloat16):
     """Peak termination margin of every clip of the library -> (peak over clips, steps run)."""
     dev = motion.clip_start.device
     n = len(motion.clip_start)
@@ -49,8 +49,8 @@ def screen_clips(motion, mdp, pi, wm, goal_frames, hist_len, width=32768, segmen
     W = min(width, total)
     kin, cfg = mdp.kin, mdp.cfg
     # bf16 weight copy of the world model's network (normalizers stay fp32): the screen is a ranking, and the copy
-    # runs the dominant matmuls about 3x faster than fp32 or autocast
-    net = copy.deepcopy(wm.net).to(torch.bfloat16)
+    # runs the dominant matmuls about 3x faster than fp32 or autocast (amp_dtype None: an fp32 copy, no autocast)
+    net = copy.deepcopy(wm.net).to(amp_dtype or torch.float32)
 
     def wm_step(S, a):
         """WorldModel.step with the bf16 copy of its network."""
@@ -101,7 +101,7 @@ def screen_clips(motion, mdp, pi, wm, goal_frames, hist_len, width=32768, segmen
     active = torch.ones(W, dtype=torch.bool, device=dev)
     nxt, steps = W, 0
     while True:
-        with torch.autocast('cuda', dtype=torch.bfloat16):
+        with torch.autocast('cuda', dtype=amp_dtype, enabled=amp_dtype is not None):
             g = motion.goal(f, goal_frames)
             a = pi(hist, g).float()
         S = list(wm_step(tuple(S), a))

@@ -10,6 +10,7 @@ import copy
 import torch
 import torch.nn as nn
 
+from . import networks
 from .actor_graph import ActorGraph
 from .actor_optimizer import actor_param_groups
 from .critic_graph import CriticGraph
@@ -38,10 +39,10 @@ class ActorCriticLearner:
         self.critic_input_c = torch.compile(self._critic_input)
         # self-clearance cost (actor objective only): left-right leg gaps absolute, every other body pair relative to
         # the reference
-        legs = LegClearance(device, args.leg_clearance_margin, args.leg_clearance)
+        legs = LegClearance(device, args.leg_clearance_margin, args.leg_clearance, amp_dtype=networks.AMP_DTYPE)
         print(f"leg clearance cost: weight {args.leg_clearance:g}, margin {args.leg_clearance_margin:g} m", flush=True)
         adm = Admissibility(device, motion, args.admissible_margin, args.admissible_cost, skip_leg_pairs=True,
-                            floor=args.admissible_floor)
+                            floor=args.admissible_floor, amp_dtype=networks.AMP_DTYPE)
         print(f"admissibility cost: weight {args.admissible_cost:g}, margin {args.admissible_margin:g} m, "
               f"{adm.pairs} body pairs (left-right leg pairs stay with the leg cost)", flush=True)
         self.actor_graph = ActorGraph(pi, critic, mdp, motion, torch.compile(self._imag_step),

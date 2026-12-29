@@ -37,6 +37,10 @@ This prepares the 129,514-clip subset of BONES-SEED (mirrors included) that the 
 The 900 s budget (`--max-wall-seconds`) includes compilation, so warm the cache first; the reported runs did. The
 policy is written to `runs/seed0/final.pt`.
 
+On a GPU without FP8 tensor cores (CUDA compute capability below 8.9) add `fp8: false` to the config, and
+`amp_dtype: fp32` where bf16 is not native either. The schedule is in wall-clock seconds on an RTX 5090, so on a
+slower card scale `--max-wall-seconds`, `screen_evidence_every_s` and `handin_ema_start_s` together.
+
 ## Evaluate
 
 ```bash
