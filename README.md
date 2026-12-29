@@ -89,13 +89,16 @@ across runs.
 }
 ```
 
-## Acknowledgements and license
+## Acknowledgements
 
 MimicNow builds on [SuperMimic](https://github.com/hybridrobotics/supermimic). We thank the authors for open-sourcing their implementation and inspiring this work.
+We thank [Chong Zhang](https://github.com/zita-ch) for his
+[open-source SuperMimic reproduction](https://github.com/zita-ch/supermimic_vibed), from which we adapted parts of our
+simulation infrastructure.
 
-MimicNow is trained and evaluated on BONES-SEED (Motion Data by [Bones Studio](https://bones.studio/)). The dataset is
-not redistributed in this repository; obtain it from Bones Studio, subject to the BONES Motion Capture Dataset License
-Agreement.
+Training data includes Motion Data by Bones Studio ([https://bones.studio/](https://bones.studio/)). Use of the
+underlying dataset is subject to the BONES Motion Capture Dataset License Agreement. MimicNow is trained and evaluated
+on BONES-SEED, which is not redistributed in this repository; obtain it from Bones Studio.
 
 We thank [@qiayuanl](https://github.com/qiayuanl) for providing the 129,514-clip BONES-SEED subset used in SuperMimic,
 which we release as clip numbers in `configs/bones_seed_paper_129514_indices.txt`, and
@@ -103,6 +106,13 @@ which we release as clip numbers in `configs/bones_seed_paper_129514_indices.txt
 [@alex-prosh](https://github.com/alex-prosh) for the setup fix and precision options ([#1](https://github.com/wangyenjen/MimicNow/pull/1), [#2](https://github.com/wangyenjen/MimicNow/pull/2)) and
 [@Marviel](https://github.com/Marviel) for reporting and bisecting the Blackwell compile crash ([#3](https://github.com/wangyenjen/MimicNow/issues/3)).
 
-The code is released under the [Apache License 2.0](LICENSE). The Unitree G1 model in `data/g1_description/` and
-`data/g1_usd/` is Unitree Robotics' `g1_29dof_rev_1_0` from [unitree_ros](https://github.com/unitreerobotics/unitree_ros),
-under the BSD 3-Clause License ([data/g1_description/LICENSE](data/g1_description/LICENSE)).
+The Unitree G1 model in `data/g1_description/` and `data/g1_usd/` is Unitree Robotics' `g1_29dof_rev_1_0` from
+[unitree_ros](https://github.com/unitreerobotics/unitree_ros), under the BSD 3-Clause License
+([data/g1_description/LICENSE](data/g1_description/LICENSE)). Code adapted from supermimic_vibed remains under the MIT
+License. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for third-party licenses and notices.
+
+## License
+
+Copyright 2026 The MimicNow Authors.
+
+Released under the [Apache License 2.0](LICENSE).
