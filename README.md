@@ -93,8 +93,9 @@ across runs.
 
 MimicNow builds on [SuperMimic](https://github.com/hybridrobotics/supermimic). We thank the authors for open-sourcing their implementation and inspiring this work.
 
-Training data includes [Motion Data by Bones Studio](https://bones.studio/). BONES-SEED is not included; its use is
-subject to the BONES Motion Capture Dataset License Agreement.
+MimicNow is trained and evaluated on BONES-SEED (Motion Data by [Bones Studio](https://bones.studio/)). The dataset is
+not redistributed in this repository; obtain it from Bones Studio, subject to the BONES Motion Capture Dataset License
+Agreement.
 
 We thank [@qiayuanl](https://github.com/qiayuanl) for providing the 129,514-clip BONES-SEED subset used in SuperMimic,
 which we release as clip numbers in `configs/bones_seed_paper_129514_indices.txt`, and
