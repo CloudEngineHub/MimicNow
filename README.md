@@ -2,6 +2,8 @@
 
 [Project page](https://mimicnow.github.io) · [Paper](https://arxiv.org/abs/2612.39768)
 
+<p align="center"><img src="assets/teaser.jpg" alt="MimicNow teaser" width="100%"></p>
+
 One motion-tracking policy for all 129,514 BONES-SEED clips on a 29-DoF Unitree G1, trained in 15 minutes on one
 RTX 5090 (900 s from process start to the final checkpoint, compilation included), with self-collisions simulated in
 training and evaluation. The method is described in the paper.
