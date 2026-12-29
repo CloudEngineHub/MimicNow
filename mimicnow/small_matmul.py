@@ -7,6 +7,8 @@ Inductor decomposition that rewrites only FP32 ``mm``/``bmm`` whose contraction 
 ``(a[..., :, :, None] * b[..., None, :, :]).sum(-2)``, which Inductor fuses into Triton kernels. Every MLP GEMM
 keeps its original kernel. A dedicated compile-cache tag keeps these compiled artifacts separate.
 """
+import os
+
 import torch
 from torch.fx.experimental.symbolic_shapes import statically_known_true
 
@@ -52,5 +54,6 @@ def enable():
     for op, rewrite in ((aten.mm.default, _mm), (aten.bmm.default, _bmm)):
         decomposition.decompositions[op] = _wrap(decomposition.decompositions[op], rewrite)
     decomposition.fast_random_decomps.cache_clear()
-    torch.compiler.config.cache_key_tag = CACHE_TAG
+    # Inductor's graph cache stores compiled kernels without the ptxas that built them: key on it too
+    torch.compiler.config.cache_key_tag = f"{CACHE_TAG}:{os.environ.get('TRITON_PTXAS_BLACKWELL_PATH', '')}"
     _enabled = True

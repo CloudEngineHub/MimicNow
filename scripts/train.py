@@ -14,6 +14,7 @@ import time
 PROCESS_START = time.monotonic()
 
 import argparse
+import importlib.util
 import os
 from pathlib import Path
 import runpy
@@ -68,6 +69,13 @@ def main():
     os.environ.setdefault("CUDA_VISIBLE_DEVICES", "0")
     os.environ.setdefault("OMP_NUM_THREADS", "8")
     os.environ.setdefault("MKL_NUM_THREADS", "8")
+    # Blackwell GPUs (sm_100 and newer): Triton 3.6 assembles kernels with its own ptxas-blackwell (CUDA 12.9), which
+    # miscompiles a fused critic-input kernel when its indices fit in 32 bits (motion libraries under 2^31 / 73
+    # frames; issue #3). Use the ptxas that ships with the pinned Torch (CUDA 13.0), as Inductor already does for
+    # older GPUs (TRITON_PTXAS_PATH). Other GPUs ignore this variable.
+    torch_ptxas = Path(importlib.util.find_spec("torch").origin).parent / "bin" / "ptxas"
+    if torch_ptxas.is_file():
+        os.environ.setdefault("TRITON_PTXAS_BLACKWELL_PATH", str(torch_ptxas))
     # Optional local compiler toolchain (gcc and Python headers for Triton / Inductor) when the system has none.
     toolchain = ROOT / ".toolchain/root/usr"
     if toolchain.exists():
