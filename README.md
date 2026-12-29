@@ -91,10 +91,10 @@ across runs.
 
 ## Acknowledgements
 
-MimicNow builds on [SuperMimic](https://github.com/hybridrobotics/supermimic). We thank the authors for open-sourcing their implementation and inspiring this work.
-We thank [Chong Zhang](https://github.com/zita-ch) for his
-[open-source SuperMimic reproduction](https://github.com/zita-ch/supermimic_vibed), from which we adapted parts of our
-simulation infrastructure.
+MimicNow builds on [SuperMimic](https://github.com/hybridrobotics/supermimic). We thank the authors for their inspiring
+work and [Chong Zhang](https://github.com/zita-ch) for his
+[open-source reproduction](https://github.com/zita-ch/supermimic_vibed), from which we adapted parts of our simulation
+infrastructure.
 
 Training data includes Motion Data by Bones Studio ([https://bones.studio/](https://bones.studio/)). Use of the
 underlying dataset is subject to the BONES Motion Capture Dataset License Agreement. MimicNow is trained and evaluated

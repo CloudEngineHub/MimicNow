@@ -24,8 +24,8 @@ Code reused or adapted from it:
 - `data/g1_description/g1_29dof.xml` and `data/g1_usd/`: generated from Unitree's URDF with the upstream conversion
   scripts `tools/urdf_to_mjcf.py` and `tools/mjcf_to_usd.py`.
 
-The world-model curriculum, screening, reset strategies, self-collision handling, training procedure and the other
-files are MimicNow's own.
+MimicNow's original contributions include the world-model-guided curriculum, failure screening, reset strategies,
+self-collision handling, and training optimizations.
 
 ```
 MIT License
