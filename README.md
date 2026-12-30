@@ -75,6 +75,13 @@ policy). Evaluated with `scripts/evaluate.py` on the 129,514-clip store prepared
 **Reproducibility.** Due to GPU nondeterminism and wall-clock-based training schedules, results may vary slightly
 across runs.
 
+## Building on MimicNow
+
+We're excited to see the community take motion tracking in new directions!
+
+- [XMimic](https://github.com/nico-bohlinger/xmimic) — Achieves full coverage in under a minute on a single H100 with JAX and custom GPU kernels.
+- [MimicDuo](https://github.com/mimicduo/MimicDuo) — Achieves full coverage without a learned world model through differentiable physics with MotrixGrad.
+
 ## Citation
 
 ```bibtex
