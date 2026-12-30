@@ -102,6 +102,8 @@ We're excited to see the community take motion tracking in new directions!
 - [mimic2real](https://github.com/hhhhzl/mimic2real) — Deployment tools for humanoid motion tracking.
 - [humanoid-dance](https://github.com/jixinyan/humanoid-dance) — Video-driven dance tracking across five humanoids.
 - [KrumpRobot](https://github.com/arunnadarasa/quantumkrump) — Interactive G1 dance tracking with MimicNow in the browser using JavaScript and MuJoCo WebAssembly ([demo](https://arunnadarasa.github.io/quantumkrump/krumprobot-live/)).
+- [Tenstorrent Blackhole](https://github.com/1c99/mimicnow-p150) — MimicNow policy inference on a Tenstorrent Blackhole P150a using TTNN.
+- [RUA Embodied Robotics Hub](https://github.com/Li-Ding-PhDL/rua-embodied-robotics-hub) — GPU benchmarking and visualization of MimicNow's neural self-collision models.
 
 ### Learning Resources
 
