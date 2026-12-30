@@ -101,6 +101,12 @@ We're excited to see the community take motion tracking in new directions!
 - [MimicPlayground](https://github.com/jason-wjs/MimicPlayground) — Benchmarking humanoid motion trackers.
 - [mimic2real](https://github.com/hhhhzl/mimic2real) — Deployment tools for humanoid motion tracking.
 - [humanoid-dance](https://github.com/jixinyan/humanoid-dance) — Video-driven dance tracking across five humanoids.
+- [KrumpRobot](https://github.com/arunnadarasa/quantumkrump) — Interactive G1 dance tracking with MimicNow in the browser using JavaScript and MuJoCo WebAssembly ([demo](https://arunnadarasa.github.io/quantumkrump/krumprobot-live/)).
+
+### Learning Resources
+
+- [GPU Physics Learning](https://github.com/re-define/gpu-physics-learning/blob/main/05-domain-c-gpu-rl-physics/04-mimicnow-world-model-curricula.md) — A Chinese tutorial on MimicNow with mathematical derivations, worked examples, and exercises.
+- [Robot RSI Research](https://github.com/ReadbytheBeach/robot-rsi-research/blob/main/mimicnow-research/mimicnow-research.zh-CN.md) — A Chinese analysis of MimicNow's curriculum and its potential applications to other robots.
 
 Building something with MimicNow? Feel free to open a PR to share your work!
 
