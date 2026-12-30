@@ -81,6 +81,7 @@ We're excited to see the community take motion tracking in new directions!
 
 - [XMimic](https://github.com/nico-bohlinger/xmimic) — Achieves full coverage in under a minute on a single H100 with JAX and custom GPU kernels.
 - [MimicDuo](https://github.com/mimicduo/MimicDuo) — Achieves full coverage without a learned world model through differentiable physics with MotrixGrad.
+- [RapidWM](https://github.com/RadiantForever/RapidWM_WheelLeg_RL) — Trains a multi-skill policy for each of nine wheel-legged robots, covering locomotion, jumping, and obstacle traversal, in about two minutes on a single RTX 4090 ([interactive demo](https://radiantforever.github.io/RapidWM_WheelLeg_RL/)).
 
 ## Citation
 
