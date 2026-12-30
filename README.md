@@ -75,13 +75,34 @@ policy). Evaluated with `scripts/evaluate.py` on the 129,514-clip store prepared
 **Reproducibility.** Due to GPU nondeterminism and wall-clock-based training schedules, results may vary slightly
 across runs.
 
-## Building on MimicNow
+## Community Projects
 
 We're excited to see the community take motion tracking in new directions!
 
+### Follow-up Research
+
 - [XMimic](https://github.com/nico-bohlinger/xmimic) — Achieves full coverage in under a minute on a single H100 with JAX and custom GPU kernels.
 - [MimicDuo](https://github.com/mimicduo/MimicDuo) — Achieves full coverage without a learned world model through differentiable physics with MotrixGrad.
+
+### New Embodiments & Tasks
+
+- [Uni-MimicNow](https://github.com/DYHAI/Uni-MimicNow-Community) — Separately trained policies for 13 different robot embodiments.
+- [Q1](https://github.com/DYHAI/Q1-MimicNow-Community) · [T1 Pro](https://github.com/DYHAI/t1-mimicnow-community) · [Q1 Remote](https://github.com/DYHAI/Q1-MimicNow-Community-Remote) — QyroTech Q1 and T1 Pro, with real-time gamepad control for Q1.
+- [ROBOTIS K1](https://github.com/rllab-postech/MimicNow_k1) — Video-to-motion tracking by POSTECH RLLAB.
+- [Hunter130](https://github.com/HunterOpensource/mimic_now) — A 25-DoF configuration with a native MJCF collision model.
+- [EVT2](https://github.com/UNITYIIPP/mimicnow)
+- [AGIBOT X2](https://x.com/greyandrobot/status/2136775537594921084) — A single policy for 1,546 motions, trained in 45 minutes on an RTX 3090.
 - [RapidWM](https://github.com/RadiantForever/RapidWM_WheelLeg_RL) — Trains a multi-skill policy for each of nine wheel-legged robots, covering locomotion, jumping, and obstacle traversal, in about two minutes on a single RTX 4090 ([interactive demo](https://radiantforever.github.io/RapidWM_WheelLeg_RL/)).
+
+### Implementations & Tools
+
+- [Apple Silicon](https://x.com/shaomng/status/2137252310497804522) — Training on all 129,514 motions on a MacBook Pro in under three hours with MLX and Steel.
+- [MimicNow.jl](https://github.com/beamiter/ReproduceEverything/blob/master/mimicnow/README.md) — Julia implementation of key MimicNow components.
+- [MimicPlayground](https://github.com/jason-wjs/MimicPlayground) — Benchmarking humanoid motion trackers.
+- [mimic2real](https://github.com/hhhhzl/mimic2real) — Deployment tools for humanoid motion tracking.
+- [humanoid-dance](https://github.com/jixinyan/humanoid-dance) — Video-driven dance tracking across five humanoids.
+
+Building something with MimicNow? Feel free to open a PR to share your work!
 
 ## Citation
 
