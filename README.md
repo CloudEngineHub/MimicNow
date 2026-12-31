@@ -87,7 +87,7 @@ We're excited to see the community take motion tracking in new directions!
 
 ### New Embodiments & Tasks
 
-- [Uni-MimicNow](https://github.com/DYHAI/Uni-MimicNow-Community) — Separately trained policies for 13 different robot embodiments.
+- [Uni-MimicNow](https://github.com/DYHAI/Uni-MimicNow-Community) — Independently trained and evaluated policies for 23 robot embodiments.
 - [Q1](https://github.com/DYHAI/Q1-MimicNow-Community) · [T1 Pro](https://github.com/DYHAI/t1-mimicnow-community) · [Q1 Remote](https://github.com/DYHAI/Q1-MimicNow-Community-Remote) — QyroTech Q1 and T1 Pro, with real-time gamepad control for Q1.
 - [ROBOTIS K1](https://github.com/rllab-postech/MimicNow_k1) — Video-to-motion tracking by POSTECH RLLAB.
 - [Hunter130](https://github.com/HunterOpensource/mimic_now) — A 25-DoF configuration with a native MJCF collision model.
@@ -113,6 +113,8 @@ We're excited to see the community take motion tracking in new directions!
 - [GPU Physics Learning](https://github.com/re-define/gpu-physics-learning/blob/main/05-domain-c-gpu-rl-physics/04-mimicnow-world-model-curricula.md) — A Chinese tutorial on MimicNow with mathematical derivations, worked examples, and exercises.
 - [Robot RSI Research](https://github.com/ReadbytheBeach/robot-rsi-research/blob/main/mimicnow-research/mimicnow-research.zh-CN.md) — A Chinese analysis of MimicNow's curriculum and its potential applications to other robots.
 - [Robotics Notebooks](https://github.com/ImChong/Robotics_Notebooks/blob/main/wiki/entities/paper-mimicnow.md) — A Chinese walkthrough of MimicNow's algorithm, implementation, and evaluation.
+- [MimicNow In Depth](https://github.com/yyhchen/yyhchen.github.io/blob/hexo/source/_posts/paper-mimicnow-world-model-curricula.md) — A Chinese deep dive into MimicNow's methodology, ablations, and limitations.
+- [One World Model, Two Roles](https://github.com/Akileox/Akileox.github.io/blob/1f6c10c2ea53f81c0033d86b5deb2904b82e40d0/_posts/2026-12-24-mimicnow-full-coverage-large-scale-motion-tracking-in-minutes-via-world-model-cu.md) — A Korean introduction to MimicNow's world-model screening and self-collision barrier.
 
 Building something with MimicNow? Feel free to open a PR to share your work!
 
