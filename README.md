@@ -94,6 +94,7 @@ We're excited to see the community take motion tracking in new directions!
 - [EVT2](https://github.com/UNITYIIPP/mimicnow)
 - [AGIBOT X2](https://x.com/greyandrobot/status/2136775537594921084) — A single policy for 1,546 motions, trained in 45 minutes on an RTX 3090.
 - [MirrorMan](https://github.com/YeeLou/MirrorMan) — Real-time humanoid imitation from monocular video, including a MimicNow-trained policy with onboard IMU feedback.
+- [Isaac-Robot-MMD](https://github.com/Jasy6307/Isaac-Robot-MMD/tree/main/experiments/mimicnow_h1) — MimicNow-inspired whole-body tracking for a physics-based animated character in Isaac Sim.
 - [RapidWM](https://github.com/RadiantForever/RapidWM_WheelLeg_RL) — Trains a multi-skill policy for each of nine wheel-legged robots, covering locomotion, jumping, and obstacle traversal, in about two minutes on a single RTX 4090 ([interactive demo](https://radiantforever.github.io/RapidWM_WheelLeg_RL/)).
 
 ### Implementations & Tools
@@ -111,6 +112,7 @@ We're excited to see the community take motion tracking in new directions!
 
 - [GPU Physics Learning](https://github.com/re-define/gpu-physics-learning/blob/main/05-domain-c-gpu-rl-physics/04-mimicnow-world-model-curricula.md) — A Chinese tutorial on MimicNow with mathematical derivations, worked examples, and exercises.
 - [Robot RSI Research](https://github.com/ReadbytheBeach/robot-rsi-research/blob/main/mimicnow-research/mimicnow-research.zh-CN.md) — A Chinese analysis of MimicNow's curriculum and its potential applications to other robots.
+- [Robotics Notebooks](https://github.com/ImChong/Robotics_Notebooks/blob/main/wiki/entities/paper-mimicnow.md) — A Chinese walkthrough of MimicNow's algorithm, implementation, and evaluation.
 
 Building something with MimicNow? Feel free to open a PR to share your work!
 
