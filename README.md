@@ -83,6 +83,7 @@ We're excited to see the community take motion tracking in new directions!
 
 - [XMimic](https://github.com/nico-bohlinger/xmimic) — Achieves full coverage in under a minute on a single H100 with JAX and custom GPU kernels.
 - [MimicDuo](https://github.com/mimicduo/MimicDuo) — Achieves full coverage without a learned world model through differentiable physics with MotrixGrad.
+- [QMimic](https://github.com/thomasbi1/qmimic) — Achieves full coverage with model-free off-policy RL and a simplified motion curriculum in 10 minutes on a single RTX 5090.
 
 ### New Embodiments & Tasks
 
@@ -92,6 +93,7 @@ We're excited to see the community take motion tracking in new directions!
 - [Hunter130](https://github.com/HunterOpensource/mimic_now) — A 25-DoF configuration with a native MJCF collision model.
 - [EVT2](https://github.com/UNITYIIPP/mimicnow)
 - [AGIBOT X2](https://x.com/greyandrobot/status/2136775537594921084) — A single policy for 1,546 motions, trained in 45 minutes on an RTX 3090.
+- [MirrorMan](https://github.com/YeeLou/MirrorMan) — Real-time humanoid imitation from monocular video, including a MimicNow-trained policy with onboard IMU feedback.
 - [RapidWM](https://github.com/RadiantForever/RapidWM_WheelLeg_RL) — Trains a multi-skill policy for each of nine wheel-legged robots, covering locomotion, jumping, and obstacle traversal, in about two minutes on a single RTX 4090 ([interactive demo](https://radiantforever.github.io/RapidWM_WheelLeg_RL/)).
 
 ### Implementations & Tools
